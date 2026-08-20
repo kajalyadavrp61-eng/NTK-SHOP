@@ -1,0 +1,582 @@
+/* =========================
+   BASIC RESET
+========================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.logo span {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07111f;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 50px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    position: relative;
+    z-index: 10;
+
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* LOGO */
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #111;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+
+    text-shadow:
+        0 0 5px #eec408,
+        0 0 15px #f8aa03;
+}
+
+
+/* NAVIGATION */
+
+.navbar ul {
+    display: flex;
+
+    gap: 35px;
+
+    list-style: none;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+
+    color: #111;
+
+    font-size: 17px;
+
+    position: relative;
+
+    padding: 8px 0;
+
+    transition: 0.3s;
+}
+
+
+/* NAVBAR HOVER LINE */
+
+.navbar ul li a::after {
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 3px;
+
+    left: 0;
+    bottom: 0;
+
+    background: #00bfff;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #0099cc;
+}
+
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: calc(100vh - 70px);
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 20% 30%, #063b5c 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, #083c4f 0%, transparent 30%),
+        linear-gradient(135deg, #06111f, #09283a, #031019);
+}
+
+
+/* =========================
+   HERO CONTENT
+========================= */
+
+.hero-content {
+    position: relative;
+
+    z-index: 5;
+
+    padding: 30px;
+}
+
+
+/* SMALL TITLE */
+
+.small-title {
+    font-size: 20px;
+
+    letter-spacing: 9px;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+
+    animation: fadeDown 1.2s ease forwards;
+}
+
+
+/* MAIN HEADING */
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 90px);
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #00d9ff,
+        #ffffff,
+        #00d9ff
+    );
+
+    background-size: 300%;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        gradientMove 5s linear infinite,
+        zoomIn 1.2s ease;
+
+    text-shadow:
+        0 0 20px rgba(0, 217, 255, 0.4);
+}
+
+
+/* =========================
+   LINE
+========================= */
+
+.line {
+    width: 130px;
+
+    height: 4px;
+
+    margin: 25px auto;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00d9ff,
+        transparent
+    );
+
+    animation: lineGlow 2s infinite alternate;
+}
+
+
+/* =========================
+   TAGLINE
+========================= */
+
+.tagline {
+    font-size: 28px;
+
+    font-weight: 500;
+
+    margin-top: 10px;
+
+    animation: fadeUp 1.5s ease;
+}
+
+
+.description {
+    margin-top: 15px;
+
+    font-size: 16px;
+
+    letter-spacing: 2px;
+
+    color: #b9dce7;
+
+    animation: fadeUp 1.8s ease;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 45px;
+
+    animation: fadeUp 2s ease;
+}
+
+
+/* COMMON BUTTON */
+
+.shop-btn,
+.explore-btn {
+
+    position: relative;
+
+    display: inline-block;
+
+    padding: 15px 35px;
+
+    border-radius: 35px;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    overflow: hidden;
+
+    transition: 0.4s;
+
+}
+
+
+/* SHOP BUTTON */
+
+.shop-btn {
+
+    color: #06111f;
+
+    background: #00d9ff;
+
+    box-shadow:
+        0 0 10px #00d9ff,
+        0 0 30px rgba(0, 217, 255, 0.4);
+}
+
+
+/* SHOP BUTTON HOVER */
+
+.shop-btn:hover {
+
+    transform: translateY(-5px) scale(1.05);
+
+    box-shadow:
+        0 0 15px #00d9ff,
+        0 0 40px #00d9ff,
+        0 0 70px rgba(0, 217, 255, 0.6);
+}
+
+
+/* EXPLORE BUTTON */
+
+.explore-btn {
+
+    color: white;
+
+    border: 2px solid #00d9ff;
+
+    background: transparent;
+
+    box-shadow:
+        inset 0 0 10px rgba(0, 217, 255, 0.1);
+}
+
+
+/* EXPLORE HOVER */
+
+.explore-btn:hover {
+
+    background: #00d9ff;
+
+    color: #06111f;
+
+    transform: translateY(-5px) scale(1.05);
+
+    box-shadow:
+        0 0 15px #00d9ff,
+        0 0 40px #00d9ff;
+}
+
+
+/* =========================
+   FLOATING CIRCLES
+========================= */
+
+.circle {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(2px);
+
+    opacity: 0.35;
+
+    animation: float 6s ease-in-out infinite;
+}
+
+
+.circle1 {
+
+    width: 250px;
+    height: 250px;
+
+    background: #00d9ff;
+
+    top: 10%;
+    left: -100px;
+
+    box-shadow: 0 0 100px #00d9ff;
+}
+
+
+.circle2 {
+
+    width: 180px;
+    height: 180px;
+
+    background: #008cff;
+
+    right: -60px;
+    top: 30%;
+
+    animation-delay: 2s;
+
+    box-shadow: 0 0 80px #008cff;
+}
+
+
+.circle3 {
+
+    width: 120px;
+    height: 120px;
+
+    background: #00ffcc;
+
+    bottom: 5%;
+    left: 25%;
+
+    animation-delay: 4s;
+
+    box-shadow: 0 0 70px #00ffcc;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+
+@keyframes zoomIn {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+@keyframes fadeDown {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes lineGlow {
+
+    from {
+        width: 100px;
+
+        box-shadow: 0 0 5px #00d9ff;
+    }
+
+    to {
+        width: 180px;
+
+        box-shadow:
+            0 0 15px #00d9ff,
+            0 0 30px #00d9ff;
+    }
+}
+
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0) translateX(0);
+    }
+
+    50% {
+        transform: translateY(-40px) translateX(30px);
+    }
+
+    100% {
+        transform: translateY(0) translateX(0);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .navbar ul li a {
+        font-size: 13px;
+    }
+
+    .small-title {
+        font-size: 15px;
+
+        letter-spacing: 5px;
+    }
+
+    .tagline {
+        font-size: 20px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .buttons {
+        flex-direction: column;
+
+        align-items: center;
+    }
+     
+}

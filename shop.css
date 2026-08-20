@@ -1,0 +1,476 @@
+/* ================================
+   SHOP PAGE
+================================ */
+
+.shop-header {
+    height: 70px;
+    padding: 0 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgb(191, 154, 226);
+    color: #111;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.shop-logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.cart {
+    padding: 10px 20px;
+
+    background: #131616;
+    color: #e5e7e9;
+
+    border-radius: 25px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.cart:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 10px #d2f50d,
+        0 0 25px #18f304;
+}
+
+
+/* ================================
+   WELCOME
+================================ */
+
+.shop-welcome {
+    min-height: 430px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 50px 20px;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            #07516e,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            #06455c,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #03101c,
+            #082b3d
+        );
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* WELCOME TEXT */
+
+.welcome-small {
+    color: #00d9ff;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    letter-spacing: 7px;
+
+    animation: shopFadeDown 1s ease;
+}
+
+
+.shop-welcome h1 {
+    margin-top: 15px;
+
+    font-size: clamp(45px, 7vw, 75px);
+
+    background: linear-gradient(
+        90deg,
+        white,
+        #00d9ff,
+        white
+    );
+
+    background-size: 200%;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        shopGradient 4s linear infinite,
+        shopZoom 1s ease;
+}
+
+
+.shop-welcome h2 {
+    margin-top: 5px;
+
+    font-size: 30px;
+
+    color: white;
+}
+
+
+.shop-welcome > p:last-of-type {
+    margin-top: 15px;
+
+    color: #b9dce7;
+
+    font-size: 17px;
+}
+
+
+/* ================================
+   SEARCH
+================================ */
+
+.search-box {
+    margin-top: 30px;
+
+    width: min(600px, 90%);
+
+    display: flex;
+
+    background: white;
+
+    padding: 6px;
+
+    border-radius: 40px;
+
+    box-shadow:
+        0 0 15px rgba(16, 20, 20, 0.3);
+}
+
+
+.search-box input {
+    flex: 1;
+
+    border: none;
+    outline: none;
+
+    padding: 14px 20px;
+
+    font-size: 15px;
+
+    border-radius: 30px;
+}
+
+
+.search-box button {
+    border: none;
+
+    padding: 0 25px;
+
+    border-radius: 30px;
+
+    background: #00c6ff;
+
+    color: #06111f;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.search-box button:hover {
+    background: #a3f30f;
+
+    transform: scale(1.04);
+
+    box-shadow: 0 0 20px #00d9ff;
+}
+
+
+/* ================================
+   PRODUCTS SECTION
+================================ */
+
+.products-section {
+    background: #f5f7fa;
+
+    color: #111;
+
+    padding: 55px 7%;
+}
+
+
+.products-section > h2 {
+    text-align: center;
+
+    font-size: 32px;
+}
+
+
+.products-subtitle {
+    text-align: center;
+
+    color: #777;
+
+    margin-top: 8px;
+
+    margin-bottom: 40px;
+}
+
+
+/* ================================
+   PRODUCT GRID
+================================ */
+
+.products {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 25px;
+
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+
+/* ================================
+   PRODUCT CARD
+================================ */
+
+.product-card {
+    background: white;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    transition: 0.4s;
+
+    border: 1px solid #eee;
+}
+
+
+.product-card:hover {
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    height: 190px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 90px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e9faff,
+            #f8fdff
+        );
+
+    transition: 0.4s;
+}
+
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+
+/* PRODUCT INFO */
+
+.product-info {
+    padding: 20px;
+}
+
+
+.product-info h3 {
+    font-size: 21px;
+
+    margin-bottom: 8px;
+}
+
+
+.product-info p {
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    min-height: 42px;
+}
+
+
+/* PRICE + BUTTON */
+
+.product-bottom {
+    margin-top: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+.price {
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color: #0099cc;
+}
+
+
+.product-bottom button {
+    border: none;
+
+    padding: 10px 17px;
+
+    border-radius: 20px;
+
+    background: #07111f;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.product-bottom button:hover {
+    background: #00c6ff;
+
+    color: #07111f;
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 15px rgba(0, 198, 255, 0.7);
+}
+
+
+/* ================================
+   ANIMATIONS
+================================ */
+
+@keyframes shopFadeDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes shopZoom {
+
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@keyframes shopGradient {
+
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 200%;
+    }
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+
+    .products {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .shop-header {
+        padding: 0 20px;
+    }
+
+    .shop-logo {
+        font-size: 18px;
+    }
+
+    .shop-welcome h2 {
+        font-size: 23px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        width: 95%;
+    }
+
+}
+.product-image img {width: 160px;}
